@@ -1,6 +1,6 @@
-use pyo3::prelude::*;
-use pyo3::exceptions::PyException;
 use ::bip322 as bip322_rs;
+use pyo3::exceptions::PyException;
+use pyo3::prelude::*;
 
 pyo3::create_exception!(bip322, VerificationError, PyException);
 
@@ -20,9 +20,12 @@ fn verify_simple_encoded(address: &str, message: &str, base64_signature: &str) -
 }
 
 #[pymodule]
-#[pyo3(name = "bip322")]  // Python import name: `import bip322`
+#[pyo3(name = "bip322")] // Python import name: `import bip322`
 fn bip322_py(_py: Python, m: &Bound<PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(verify_simple_encoded, m)?)?;
-    m.add("VerificationError", m.py().get_type_bound::<VerificationError>())?;
+    m.add(
+        "VerificationError",
+        m.py().get_type_bound::<VerificationError>(),
+    )?;
     Ok(())
 }

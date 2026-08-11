@@ -1,6 +1,6 @@
 [package]
 name = "bip322-py"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 
 [lib]
@@ -8,5 +8,5 @@ name = "bip322"
 crate-type = ["cdylib"]
 
 [dependencies]
-pyo3 = { version = "0.21", features = ["extension-module", "abi3-py38"] }
-bip322 = "0.0.10"
+pyo3 = { version = "0.21", features = ["extension-module", "abi3-py310"] }
+bip322 = "0.0.11"
